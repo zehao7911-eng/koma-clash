@@ -1,0 +1,431 @@
+/* Editorial Minimalist Koma Clash Tabletop UI — Mobile 9:16 Portrait First, Zero Backdrop-Filter */
+
+:root {
+  --bg: #120c09;
+  --ivory: #f6e7cc;
+  --ivory-soft: rgba(246, 231, 204, 0.72);
+  --gold: #f4c860;
+  --crimson: #e04252;
+  --azure: #6cb8ff;
+  --panel: rgba(22, 14, 10, 0.84);
+  --border: rgba(244, 210, 152, 0.24);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+}
+
+#stage:active {
+  cursor: grabbing;
+}
+
+/* Top Minimal Header Bar */
+.hud-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 10;
+  pointer-events: none;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 14px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.brand-eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.brand-title {
+  font-family: Georgia, "Times New Roman", "Palatino Linotype", serif;
+  font-size: clamp(20px, 5.4vw, 26px);
+  font-weight: 500;
+  line-height: 1.05;
+  color: var(--ivory);
+}
+
+.brand-title span {
+  font-style: italic;
+  color: var(--gold);
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: auto;
+}
+
+.mode-toggle {
+  display: flex;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+}
+
+.mode-btn {
+  height: 28px;
+  padding: 0 11px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ivory-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.mode-btn.active {
+  background: var(--ivory);
+  color: #21120a;
+}
+
+.icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--ivory);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.12s ease, opacity 0.15s ease;
+}
+
+.icon-btn:active {
+  transform: scale(0.92);
+}
+
+.icon-btn.muted {
+  opacity: 0.45;
+}
+
+.icon-btn svg {
+  width: 15px;
+  height: 15px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Slim Match Progress / Score Strip */
+.match-strip {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  color: var(--ivory);
+}
+
+.dots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 200, 96, 0.55);
+  background: transparent;
+}
+
+.dot.now {
+  background: rgba(244, 200, 96, 0.45);
+}
+
+.dot.won {
+  background: var(--gold);
+  box-shadow: 0 0 8px rgba(244, 200, 96, 0.7);
+}
+
+.score-p1 {
+  color: #ff7c88;
+}
+
+.score-p2 {
+  color: var(--azure);
+}
+
+.score-sep {
+  opacity: 0.45;
+}
+
+.strip-sub {
+  font-size: 9px;
+  color: var(--ivory-soft);
+  padding-left: 4px;
+  border-left: 1px solid rgba(246, 231, 204, 0.22);
+}
+
+/* Subtle 2P Top-Half Upside-Down Zone Indicator (Cleanly tucked inside top flex stack!) */
+.p2-banner {
+  align-self: center;
+  transform: rotate(180deg);
+  pointer-events: none;
+  display: none;
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(108, 184, 255, 0.35);
+  background: rgba(16, 22, 34, 0.82);
+  color: #a8d4ff;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+}
+
+.p2-banner.visible {
+  display: inline-block;
+}
+
+/* Dramatic Centered Action Callout */
+.callout {
+  position: fixed;
+  top: 44%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.84);
+  z-index: 12;
+  pointer-events: none;
+  opacity: 0;
+  padding: 7px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 200, 96, 0.55);
+  background: rgba(24, 13, 8, 0.92);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #ffe394;
+  white-space: nowrap;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.52);
+  transition: opacity 0.18s ease, transform 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.callout:not(.accent) {
+  border-color: rgba(255, 110, 120, 0.5);
+  color: #ff9aa4;
+}
+
+.callout.visible {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Minimal Bottom Pre-Launch Hint Pill (Fades Out Once Fighting Begins!) */
+.hint-pill {
+  position: fixed;
+  left: 50%;
+  bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: 10;
+  pointer-events: none;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--panel);
+  color: var(--ivory);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.hint-pill.hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+}
+
+/* End-of-Match Editorial Walnut & Brass Trophy Card */
+.end-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(12, 7, 4, 0.68);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease;
+}
+
+.end-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.end-card {
+  width: 100%;
+  max-width: 320px;
+  padding: 24px 20px 20px;
+  border-radius: 22px;
+  border: 1px solid rgba(244, 200, 96, 0.42);
+  background: linear-gradient(180deg, #25150d 0%, #160c07 100%);
+  text-align: center;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.65);
+  transform: translateY(14px) scale(0.96);
+  transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+
+.end-overlay.visible .end-card {
+  transform: translateY(0) scale(1);
+}
+
+.end-eyebrow {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.20em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.end-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 27px;
+  font-weight: 500;
+  color: var(--ivory);
+  margin-bottom: 8px;
+}
+
+.end-sub {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ivory-soft);
+  margin-bottom: 18px;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.stat-box {
+  padding: 10px 8px;
+  border-radius: 14px;
+  border: 1px solid rgba(244, 210, 152, 0.16);
+  background: rgba(12, 7, 4, 0.55);
+}
+
+.stat-val {
+  display: block;
+  font-family: Georgia, serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+.stat-lbl {
+  font-size: 9.5px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ivory-soft);
+}
+
+.end-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-primary {
+  width: 100%;
+  height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: var(--ivory);
+  color: #211108;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+
+.btn-primary:active {
+  transform: scale(0.96);
+}
+
+.btn-secondary {
+  width: 100%;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--ivory);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 375px) {
+  .hud-top {
+    padding: 10px 10px 0;
+  }
+  .hint-pill {
+    font-size: 10px;
+    padding: 6px 12px;
+  }
+}

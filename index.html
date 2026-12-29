@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#120c09" />
+  <title>Koma Clash — 3D Tabletop Top Arena</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <canvas id="stage" aria-label="Koma Clash 3D Spinning Top Arena"></canvas>
+
+  <!-- Minimal Editorial Top Bar -->
+  <header class="hud-top">
+    <div class="top-row">
+      <div class="brand">
+        <span class="brand-eyebrow">✦ Tabletop Arena</span>
+        <h1 class="brand-title">Koma <span>Clash</span></h1>
+      </div>
+
+      <div class="controls">
+        <div class="mode-toggle" role="group" aria-label="Game Mode">
+          <button id="btnMode1P" class="mode-btn active" type="button">1P</button>
+          <button id="btnMode2P" class="mode-btn" type="button">2P</button>
+        </div>
+        <button id="btnSound" class="icon-btn" type="button" aria-label="Mute Sound" title="Sound">
+          <svg viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </button>
+        <button id="btnRestart" class="icon-btn" type="button" aria-label="Restart Match" title="Restart">
+          <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="matchStrip" class="match-strip" aria-live="polite"></div>
+    <div id="p2Banner" class="p2-banner">P2 AZURE · PULL &amp; STRIKE</div>
+  </header>
+
+  <div id="callout" class="callout" aria-live="polite"></div>
+  <div id="hintPill" class="hint-pill">Pull &amp; release to rip-launch · Aim rivals into the 4 Brass Gates</div>
+
+  <!-- Clean End-of-Match Trophy Overlay -->
+  <section id="endOverlay" class="end-overlay" aria-live="assertive">
+    <div class="end-card">
+      <div id="endEyebrow" class="end-eyebrow">✦ GRAND ARENA VICTORY</div>
+      <h2 id="endTitle" class="end-title">Champion of 2027</h2>
+      <p id="endSub" class="end-sub">You mastered all 3 hand-turned lacquer rivals.</p>
+
+      <div class="stats-row">
+        <div class="stat-box">
+          <span id="statKO" class="stat-val">4</span>
+          <span class="stat-lbl">Knockouts</span>
+        </div>
+        <div class="stat-box">
+          <span id="statClashes" class="stat-val">18</span>
+          <span class="stat-lbl">Brass Clashes</span>
+        </div>
+      </div>
+
+      <div class="end-actions">
+        <button id="btnPlayAgain" class="btn-primary" type="button">Play Again</button>
+        <button id="btnSwapMode" class="btn-secondary" type="button">Try 2P Duel</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="./js/game.js"></script>
+</body>
+</html>
